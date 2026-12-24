@@ -10,10 +10,6 @@ mvn test
 mvn package
 ```
 
-`mvn test` will report one intentional failure in
-`demonstratesFailureForAnIncorrectExpectedGreeting`; its expected greeting
-deliberately does not match the actual result.
-
 ## Run
 
 After building, run the application from the project root:
