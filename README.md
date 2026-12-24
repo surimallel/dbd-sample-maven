@@ -17,4 +17,9 @@ After building, run the application from the project root:
 ```shell
 java -cp target/classes com.example.App
 java -cp target/classes com.example.App Maven
+java -cp target/classes com.example.CalculatorApp 12 8
+java -cp target/classes com.example.TemperatureConverterApp 25
 ```
+
+`CalculatorApp` adds two numbers, and `TemperatureConverterApp` converts a
+Celsius value to Fahrenheit.
