@@ -9,4 +9,9 @@ class GreetingServiceTest {
     void greetsTheProvidedName() {
         assertEquals("Hello, Maven!", new GreetingService().greet("Maven"));
     }
+
+    @Test
+    void demonstratesFailureForAnIncorrectExpectedGreeting() {
+        assertEquals("Hello, Java!", new GreetingService().greet("Maven"));
+    }
 }
