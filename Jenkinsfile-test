@@ -1,36 +1,16 @@
 pipeline {
-    agent none
+    agent any
 
     stages {
-        stage('Checkout') {
-            agent any
-            steps {
-                checkout scm
-            }
-        }
-        stage('Build') {
-            agent { label 'linux'}
-            steps {
-                sh 'mvn clean package'
-            }
-        }
-        stage('Test') {
-            agent { label 'linux'}
-            steps {
-                sh 'mvn test'
-            }
-        }
-        stage('compile') {
-            agent { label 'linux'}
-            steps {
-                sh 'mvn compile'
-            }
-        }
-        stage('Deploy') {
-            agent any
-            steps {
-                sh 'echo Deploying...'
-            }
+        stage (''Linux Information) {
+ steps {
+            sh 'whoami'
+            sh 'uname -a'
+            sh 'lsb_release -a'
+            sh 'cat /etc/os-release'
+
+
         }
     }
+}
 }
