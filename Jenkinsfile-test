@@ -18,4 +18,14 @@ pipeline {
         }
  
     }
+    post {
+        always {
+            echo "Cleaning up workspace"
+            cleanWs()
+        }
+        failure {
+            echo "Build failed! Sending notification..."
+            // Add your notification logic here (e.g., email, Slack, etc.)
+        }
+    }
 }
