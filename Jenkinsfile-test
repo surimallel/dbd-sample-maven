@@ -3,29 +3,19 @@ pipeline {
         label 'linux'
     }
 
-    stages {
-        stage ('ENV details') {
-            steps {
-                echo "Jenkins Environment Details"
-                echo "Jenkins URL: ${env.JENKINS_URL}"
-                echo "Job Name: ${env.JOB_NAME}"
-                echo "Build Number: ${env.BUILD_NUMBER}"
-                echo "Build ID: ${env.BUILD_ID}"
-                echo "Build Tag: ${env.BUILD_TAG}"
-                echo "Node Name: ${env.NODE_NAME}"
-                echo "Workspace: ${env.WORKSPACE}
-            }
-        }
- 
+    parameters {
+        choice(name: 'ENVIRONMENT', 
+                choices: ['dev', 'qa', 'prod'], 
+                description: 'Select the environment to deploy to')
+
     }
-    post {
-        always {
-            echo "Cleaning up workspace"
-            cleanWs()
-        }
-        failure {
-            echo "Build failed! Sending notification..."
-            // Add your notification logic here (e.g., email, Slack, etc.)
+
+    stages {
+        stage ('Show Parametrers')
+        {
+            steps {
+                echo "Selected Environment: ${params.ENVIRONMENT}"
+            }
         }
     }
 }
