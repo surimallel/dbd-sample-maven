@@ -9,17 +9,17 @@ pipeline {
         }
         stage('Build') {
             steps {
-                mvn clean
+                sh 'mvn clean build'
             }
         }
         stage('Test') {
             steps {
-                mvn test
+                sh 'mvn test'
             }
         }
         stage('compile') {
             steps {
-                mvn compile
+                sh 'mvn compile'
             }
         }
         stage('Deploy') {
