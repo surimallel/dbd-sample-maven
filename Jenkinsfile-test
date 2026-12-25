@@ -13,7 +13,7 @@ pipeline {
                 echo "Build ID: ${env.BUILD_ID}"
                 echo "Build Tag: ${env.BUILD_TAG}"
                 echo "Node Name: ${env.NODE_NAME}"
-                echo "Workspace: ${env.WORKSPACE}"
+                echo "Workspace: ${env.WORKSPACE}
             }
         }
  
