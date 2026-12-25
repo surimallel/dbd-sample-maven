@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-        stage (''Linux Information) {
+        stage ('Linux Information') {
  steps {
             sh 'whoami'
             sh 'uname -a'
