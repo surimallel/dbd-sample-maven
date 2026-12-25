@@ -9,17 +9,22 @@ pipeline {
         }
         stage('Build') {
             steps {
-                sh 'echo "Building the project..."'
-                sh 'echo "Running build commands..."'
-                sh 'echo "Build completed successfully!"'
-                // Add your build commands here
+                mvn clean build
             }
         }
         stage('Test') {
             steps {
-                sh 'echo "Running tests..."'
-                sh 'echo "Tests completed successfully!"'
-                // Add your test commands here
+                mvn test
+            }
+        }
+        stage('compile') {
+            steps {
+                mvn compile
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh 'echo Deploying...'
             }
         }
     }
