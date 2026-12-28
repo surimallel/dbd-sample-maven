@@ -10,14 +10,37 @@ agent any
             steps {
                 sh 'mvn -B test'
             }
+            post {
+                always {
+                    junit '**/target/surefire-reports/*.xml'
+                }
+            }
         }
         stage('package') {
             steps {
                 sh 'mvn -B package'
             }
         }
+        stage ('Archive') {
+            steps {
+               archiveArtifacts (
+                artifacts: '**/target/*.jar', 
+                fingerprint: true
+               )
+            }
+        }
     }
-
-
+        post {
+            always {
+                echo "Cleaning workspace"
+                cleanWs()
+            }
+            success {
+                echo "Build completed successfully!"
+            }
+            failure {
+                echo "Build failed!"
+            }
+        }
 
 }
