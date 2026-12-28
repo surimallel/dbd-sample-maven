@@ -25,10 +25,23 @@ pipeline {
                 echo "Run Tests: ${params.RUN_TESTS}"
             }
         }
-        stage ('Validation') {
-            when {
-                branch 'main'
+    
+        stage ('Approval') {
+            steps {
+                timeout(time: 30, unit: 'MINUTES') {
+                    input (
+                        message : "Approve???",
+                        ok : "Yes, Proceed",
+                        submitter : "admin"
+                    )
+                    
+                }
             }
+        }
+
+
+
+        stage ('Validation') {
             steps {
                 echo "Validating deployment to PROD environment..."
                 // Add validation steps here
