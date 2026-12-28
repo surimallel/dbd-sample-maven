@@ -27,7 +27,7 @@ pipeline {
         }
         stage ('Validation') {
             when {
-                expression { params.ENVIRONMENT == 'PROD' }
+                branch 'main'
             }
             steps {
                 echo "Validating deployment to PROD environment..."
