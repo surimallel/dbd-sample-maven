@@ -6,7 +6,7 @@ pipeline {
     timeout(time: 1, unit: 'HOURS')
     disableConcurrentBuilds()
   }
-  
+  /*
   parameters {
     choice (name: 'ENVIRONMENT', 
             choices: ['DEV', 'QA', 'STAGE', 'PROD'], 
@@ -15,7 +15,7 @@ pipeline {
     booleanParam (name: 'RUN_TESTS', 
                   defaultValue: true, 
                   description: 'Run tests after deployment?')
-  }
+  } */
 
     stages {
         stage ('Show Parametrers')
