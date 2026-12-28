@@ -3,7 +3,7 @@ pipeline {
 
   options {
     timestamps()
-    timeout(time: 1, unit: 'MINUTES')
+    timeout(time: 1, unit: 'SECONDS')
     disableConcurrentBuilds()
   }
     stages {
