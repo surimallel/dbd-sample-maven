@@ -25,5 +25,14 @@ pipeline {
                 echo "Run Tests: ${params.RUN_TESTS}"
             }
         }
+        stage ('Validation') {
+            when {
+                expression { params.ENVIRONMENT == 'PROD' }
+            }
+            steps {
+                echo "Validating deployment to PROD environment..."
+                // Add validation steps here
+            }
+        }
     }
 }
