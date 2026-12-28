@@ -3,16 +3,26 @@ pipeline {
 
   options {
     timestamps()
-    timeout(time: 1, unit: 'SECONDS')
+    timeout(time: 1, unit: 'HOURS')
     disableConcurrentBuilds()
   }
+  
+  parameters {
+    choice (name: 'ENVIRONMENT', 
+            choices: ['DEV', 'QA', 'STAGE', 'PROD'], 
+            description: 'Select the environment to deploy')
+
+    booleanParam (name: 'RUN_TESTS', 
+                  defaultValue: true, 
+                  description: 'Run tests after deployment?')
+  }
+
     stages {
         stage ('Show Parametrers')
         {
             steps {
-                echo "Build Started"
-                sh 'sleep 5 '
-                echo "Build Finished"
+                echo "Selected Environment: ${params.ENVIRONMENT}"
+                echo "Run Tests: ${params.RUN_TESTS}"
             }
         }
     }
