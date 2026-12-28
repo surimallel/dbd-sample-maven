@@ -1,58 +1,23 @@
 pipeline {
-    agent any
-
-  options {
-    timestamps()
-    timeout(time: 1, unit: 'HOURS')
-    disableConcurrentBuilds()
-  }
-  /*
-  parameters {
-    choice (name: 'ENVIRONMENT', 
-            choices: ['DEV', 'QA', 'STAGE', 'PROD'], 
-            description: 'Select the environment to deploy')
-
-    booleanParam (name: 'RUN_TESTS', 
-                  defaultValue: true, 
-                  description: 'Run tests after deployment?')
-  } */
-
+agent any
     stages {
-        stage ('Show Parametrers')
-        {
+        stage('Build') {
             steps {
-                echo "Selected Environment: ${params.ENVIRONMENT}"
-                echo "Run Tests: ${params.RUN_TESTS}"
+                sh 'mvn -B clean compile'
             }
         }
-    
-        stage ('Approval') {
+        stage('Test') {
             steps {
-                timeout(time: 30, unit: 'MINUTES') {
-                    script {
-                        def approver = input(
-                            message: "Approve???",
-                            ok: "Yes, Proceed",
-                            submitter: "surimallelatest",
-                            submitterParameter: "APPROVER"
-                        )
-
-                        echo "Approval submitted by: ${approver}"
-                        if (approver != "surimallelatest") {
-                            error("Pipeline approval is restricted to surimallelatest; received: ${approver}")
-                        }
-                    }
-                }
+                sh 'mvn -B test'
             }
         }
-
-
-
-        stage ('Validation') {
+        stage('package') {
             steps {
-                echo "Validating deployment to PROD environment..."
-                // Add validation steps here
+                sh 'mvn -B package'
             }
         }
     }
+
+
+
 }
