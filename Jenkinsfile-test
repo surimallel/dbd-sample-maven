@@ -29,6 +29,15 @@ agent any
                )
             }
         }
+        stage ('Deploy') {
+            steps {
+               sh ''' 
+               curl -u admin:Mypassword \
+               http://jfrog.example.com:8081/artifactory/libs-release-local/
+               
+               '''
+            }
+        }
     }
         post {
             always {
