@@ -41,9 +41,6 @@ agent any
                       echo "Using GitHub token: $GITHUB"
 
                     '''
-
-
-               }
                 }
             }
         }
