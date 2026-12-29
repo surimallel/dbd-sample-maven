@@ -32,9 +32,10 @@ agent any
         stage ('tokens') {
             steps {
                withCredentials([
-                string(
+                usernamePassword (
                     credentialsId: 'GITHUB',
-                    variable: 'GITHUB'
+                    usernameVariable: 'GITHUB_USER',
+                    passwordVariable: 'GITHUB'
                 )
                ]) {
                     sh '''
