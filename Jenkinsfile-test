@@ -32,14 +32,13 @@ agent any
         stage ('tokens') {
             steps {
                withCredentials([
-                usernamePassword (
-                    credentialsId: 'GITHUB',
-                    usernameVariable: 'GITHUB_USER',
-                    passwordVariable: 'GITHUB'
+                string (
+                    credentialsId: 'GITTOKEN',
+                    variable: 'GITTOKEN'
                 )
                ]) {
                     sh '''
-                      echo "Using GitHub token: $GITHUB"
+                      echo "Using GitHub token: $GITTOKEN"
 
                     '''
                 }
