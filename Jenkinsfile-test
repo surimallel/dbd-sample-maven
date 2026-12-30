@@ -1,39 +1,13 @@
+@library('debugwithdevops-lib')
+
+
 pipeline {
 agent any
     stages {
-
-        stage('build') {
+        stage ('Welcome') {
             steps {
-               sh 'mvn -B clean compile'
+                sayHello ('DevOps Student')
             }
-        }
-        
-        stage('Parallel Validation') {
-          parallel {
-            stage('Unit Tests') {
-              steps {
-               sh 'mvn -B test'
-              }
-            }
-            stage('Code Quality Analysis') {
-              steps {
-                echo 'Running code quality analysis...'
-              }
-            }
-            stage('security Scan') {
-              steps {
-                echo 'Running security scan...'
-              }
-            }
-          }
-        }
-
-        stage ('Package') {
-          steps {
-            sh 'mvn -B package'
-            echo 'This stage will run regardless of the previous build results.'
-          }
-
         }
     }
 }
