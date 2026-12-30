@@ -1,34 +1,36 @@
 pipeline {
 agent any
     stages {
+
+        stage('build') {
+            steps {
+               sh 'mvn -B clean compile'
+            }
+        }
         
-        stage('Parallel Builds') {
+        stage('Parallel Validation') {
           parallel {
-            stage('Build 1') {
+            stage('Unit Tests') {
               steps {
-                echo 'Building 1...'
+               sh 'mvn -B test'
               }
             }
-            stage('Build 2') {
+            stage('Code Quality Analysis') {
               steps {
-                echo 'Building 2...'
-                sleep 10
-                echo 'Build 2 completed.'
-                //sh 'exit 1' // Simulate a failure in Build 2
+                sh './run-quality-analysis.sh'
               }
             }
-            stage('Build 3') {
+            stage('security Scan') {
               steps {
-                echo 'Building 3...'
-                sleep 5
-                echo 'Build 3 completed.'
+                sh './run-security-scan.sh'
               }
             }
           }
         }
 
-        stage ('Final Stage') {
+        stage ('Package') {
           steps {
+            sh 'mvn -B package'
             echo 'This stage will run regardless of the previous build results.'
           }
 
