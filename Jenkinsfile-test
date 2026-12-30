@@ -1,4 +1,4 @@
-@library('debugwithdevops-lib') _
+@Library('debugwithdevops-lib') _
 
 
 pipeline {
