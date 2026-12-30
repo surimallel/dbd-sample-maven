@@ -26,7 +26,10 @@ agent any
             }
           }
 
-
+        stage ('Final Stage') {
+          steps {
+            echo 'This stage will run regardless of the previous build results.'
+          }
 
         }
     }
