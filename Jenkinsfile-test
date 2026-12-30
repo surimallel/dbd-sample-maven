@@ -14,6 +14,7 @@ agent any
                 echo 'Building 2...'
                 sleep 10
                 echo 'Build 2 completed.'
+                sh 'exit 1' // Simulate a failure in Build 2
               }
             }
             stage('Build 3') {
