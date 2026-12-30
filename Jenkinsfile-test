@@ -4,9 +4,14 @@
 pipeline {
 agent any
     stages {
-        stage ('Welcome') {
+        stage ('Build') {
             steps {
-                sayHello ('DevOps Student')
+                buildMaven ('clean compile')
+            }
+        }
+        stage ('Package') {
+            steps {
+                buildMaven ('package')
             }
         }
     }
