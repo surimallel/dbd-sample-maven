@@ -10,6 +10,7 @@ agent any
         stage('Test') {
             steps {
                 sh 'mvn -B test'
+                echo "Test stage completed."
             }
             post {
                 always {
