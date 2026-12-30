@@ -25,6 +25,7 @@ agent any
               }
             }
           }
+        }
 
         stage ('Final Stage') {
           steps {
@@ -34,4 +35,4 @@ agent any
         }
     }
 }
-}
+
