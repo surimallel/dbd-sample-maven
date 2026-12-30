@@ -23,5 +23,5 @@ different port, pass it as the first argument:
 
 ```shell
 java -cp target/classes com.example.WebPageServer 9090
-hxsahxashv
+
 ```
