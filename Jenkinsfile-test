@@ -2,61 +2,31 @@ pipeline {
 agent any
     stages {
         
-        stage('Build') {
-            steps {
-                sh 'mvn -B clean compile'
+        stage('Parallel Builds') {
+          parallel {
+            stage('Build 1') {
+              steps {
+                echo 'Building 1...'
+              }
             }
-        }
-        stage('Test') {
-            steps {
-                sh 'mvn -B test'
+            stage('Build 2') {
+              steps {
+                echo 'Building 2...'
+                sleep 10
+                echo 'Build 2 completed.'
+              }
             }
-            post {
-                always {
-                    junit '**/target/surefire-reports/*.xml'
-                }
+            stage('Build 3') {
+              steps {
+                echo 'Building 3...'
+                sleep 5
+                echo 'Build 3 completed.'
+              }
             }
-        }
-        stage('package') {
-            steps {
-                sh 'mvn -B package'
-            }
-        }
-        stage ('Archive') {
-            steps {
-               archiveArtifacts (
-                artifacts: '**/target/*.jar', 
-                fingerprint: true
-               )
-            }
-        }
-        stage ('tokens') {
-            steps {
-               withCredentials([
-                string (
-                    credentialsId: 'GITTOKEN',
-                    variable: 'GITTOKEN'
-                )
-               ]) {
-                    sh '''
-                      echo "Using GitHub token: $GITTOKEN"
+          }
 
-                    '''
-                }
-            }
+
+
         }
     }
-        post {
-            always {
-                echo "Cleaning workspace"
-                cleanWs()
-            }
-            success {
-                echo "Build completed successfully!"
-            }
-            failure {
-                echo "Build failed!"
-            }
-        }
-
 }
