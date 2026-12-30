@@ -1,11 +1,7 @@
 pipeline {
 agent any
     stages {
-        stage ('Checkout') {
-            steps {
-                git credentialsId: 'GITHUB', url: 'https://github.com/surimallel/dbd-sample-maven.git'
-            }
-        }
+       
         stage('Build') {
             steps {
                 sh 'mvn -B clean compile'
